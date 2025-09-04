@@ -21,47 +21,61 @@ The engine is built on a set of decoupled components, each with a single respons
 The project uses a separated structure for header and source files, making it easy to navigate and maintain.
 
 ```
-trading_engine/
-├── build/
+trading-engine-models/
+├── .gitignore
+├── README.md
+├── components/
+│   ├── data_saver/
+│   │   └── prepare_data.py
+│   └── engine/
+│       ├── CMakeLists.txt
+│       ├── include/
+│       │   ├── core/
+│       │   │   ├── DataBar.h
+│       │   │   ├── Portfolio.h
+│       │   │   ├── SignalPacket.h
+│       │   │   └── TradeOrder.h
+│       │   ├── data/
+│       │   │   └── BinFileReader.h
+│       │   ├── execution/
+│       │   │   └── BacktestExecutionHandler.h
+│       │   ├── interfaces/
+│       │   │   ├── IDataProvider.h
+│       │   │   ├── IExecutionHandler.h
+│       │   │   ├── IRiskManager.h
+│       │   │   └── ISignalSource.h
+│       │   ├── risk/
+│       │   │   └── PortfolioRiskManager.h
+│       │   ├── signals/
+│       │   │   └── AggregatedIPCSource.h
+│       │   └── EventLoop.h
+│       └── src/
+│           ├── core/
+│           │   └── Portfolio.cpp
+│           ├── data/
+│           │   └── BinFileReader.cpp
+│           ├── execution/
+│           │   └── BacktestExecutionHandler.cpp
+│           ├── risk/
+│           │   └── PortfolioRiskManager.cpp
+│           ├── signals/
+│           │   └── AggregatedIPCSource.cpp
+│           ├── EventLoop.cpp
+│           └── main.cpp
 ├── config/
-│   └── backtest_config.json
+│   ├── api.json
+│   ├── assets.json
+│   └── output_data_location.json
 ├── data/
-│   └── AAPL.bin
-├── include/
-│   ├── core/
-│   │   ├── DataBar.h
-│   │   ├── Portfolio.h
-│   │   ├── SignalPacket.h
-│   │   └── TradeOrder.h
-│   ├── interfaces/
-│   │   ├── IDataProvider.h
-│   │   ├── IExecutionHandler.h
-│   │   ├── IRiskManager.h
-│   │   └── ISignalSource.h
-│   ├── data/
-│   │   └── BinFileReader.h
-│   ├── execution/
-│   │   └── BacktestExecutionHandler.h
-│   ├── risk/
-│   │   └── PortfolioRiskManager.h
-│   ├── signals/
-│   │   └── AggregatedIPCSource.h
-│   └── EventLoop.h
-├── src/
-│   ├── core/
-│   │   └── Portfolio.cpp
-│   ├── data/
-│   │   └── BinFileReader.cpp
-│   ├── execution/
-│   │   └── BacktestExecutionHandler.cpp
-│   ├── risk/
-│   │   └── PortfolioRiskManager.cpp
-│   ├── signals/
-│   │   └── AggregatedIPCSource.cpp
-│   ├── EventLoop.cpp
-│   └── main.cpp
-├── tests/
-└── CMakeLists.txt
+│   ├── AAPL_combined_data.csv
+│   ├── AAPL_data.bin
+│   └── AAPL_regular_hours.csv
+├── models/
+│   └── model_001.ipynb
+└── rust_data_fetcher/
+    ├── src/
+    ├── Cargo.lock
+    └── Cargo.toml
 ```
 
 ## How to Build
